@@ -15,10 +15,10 @@ The consolidated notebook covers exploratory analysis, Ridge and Random Forest r
 
 ## Major findings
 
-The following results are from the original deliverables; the consolidated notebook has not yet been independently rerun.
+The consolidated notebook was executed successfully using Python 3.12. The results below reflect the final execution.
 
 - The UK accounted for 84.6% of sales, and November 2011 had the highest monthly sales.
-- Basic Ridge Regression had the lowest test RMSE (£1,397.21) and highest R² (0.792). Random Forest had the lowest MAE (£129.72).
+- Basic Ridge Regression had the lowest test RMSE (£1,397.21) and highest R² (0.792). Random Forest had the lowest MAE (£129.74).
 - The tuned Decision Tree achieved 89.5% accuracy, 0.755 F1 and 0.928 ROC AUC.
 - Two customer groups had the best silhouette score (0.432). Their purchasing habits suggest different approaches to retention and reactivation.
 - Rosemary and parsley herb markers were associated with thyme markers (94.4% confidence, 1.02% support, 79.52 lift).
@@ -39,10 +39,10 @@ The presentation and recording are submitted separately.
 
 ## Running the project
 
-From the repository root, using Python 3.11 on Windows:
+From the repository root, using Python 3.12 on Windows:
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m notebook
 ```
