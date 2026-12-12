@@ -1,44 +1,45 @@
 # MSCS 634 — Project Deliverable 4
 
 **Student:** Shawn Miller  
-**Course:** MSCS 634 — Data Mining  
-**Topic:** Final Insights, Recommendations, and Presentation
+**Course:** Advanced Big Data and Data Mining (MSCS-634-B01)
 
-## Project Overview
+## Overview
 
-This project brings together the work completed in my first three data mining deliverables. I used online retail transactions to explore sales trends, estimate invoice totals, identify high-value orders, group customers by purchasing behavior, and find products that customers frequently purchase together. The goal is to explain how these findings could help a retail business make better decisions while recognizing the limitations of the data and models.
+This project brings together my first three data mining deliverables. I used retail transactions to explore sales trends, estimate invoice totals, identify high-value orders, group customers, and find products that are often bought together.
 
-## Dataset
+## Dataset and approach
 
-The UCI Online Retail dataset contains 541,909 records and eight columns from a UK-based online retailer between December 2010 and December 2011. My earlier data preparation work retained 524,878 sales records after cleaning. I chose this dataset because it supports several types of data mining using the same source of information.
+The UCI Online Retail dataset covers December 2010 through December 2011 and contains 541,909 records. After cleaning, the earlier analysis retained 524,878 sales lines across 19,960 invoices. I removed duplicate records, cancellations, and invalid sales values, but retained legitimate large orders and anonymous sales where appropriate.
 
-## Project Approach
+The consolidated notebook covers exploratory analysis, Ridge and Random Forest regression, Decision Tree and KNN classification, K-Means customer segmentation, and Apriori association rules. Regression and classification use chronological training and testing splits.
 
-- Data preparation and exploratory analysis: examine missing values, duplicates, cancellations, unusual orders, and sales patterns.
-- Regression: compare Ridge Regression and Random Forest Regression for estimating invoice totals.
-- Classification: compare Decision Tree and K-Nearest Neighbors models for identifying high-value orders.
-- Customer segmentation: use K-Means clustering with recency, frequency, and monetary features.
-- Association rule mining: use Apriori to identify products purchased together.
-- Final analysis: evaluate the findings, discuss ethical concerns, and develop practical business recommendations.
+## Major findings
 
-The invoice-level models use information from known purchases. They are not forecasts of spending before an order occurs.
+The following results are from the original deliverables; the consolidated notebook has not yet been independently rerun.
 
-## Planned Project Files
+- The UK accounted for 84.6% of sales, and November 2011 had the highest monthly sales.
+- Basic Ridge Regression had the lowest test RMSE (£1,397.21) and highest R² (0.792). Random Forest had the lowest MAE (£129.72).
+- The tuned Decision Tree achieved 89.5% accuracy, 0.755 F1 and 0.928 ROC AUC.
+- Two customer groups had the best silhouette score (0.432). Their purchasing habits suggest different approaches to retention and reactivation.
+- Rosemary and parsley herb markers were associated with thyme markers (94.4% confidence, 1.02% support, 79.52 lift).
 
-| Path | Purpose |
-| --- | --- |
-| `MSCS_634_ProjectDeliverable_4_Shawn.ipynb` | Consolidated analysis and modeling notebook |
-| `data/` | Dataset files |
-| `figures/` | Analysis and model evaluation charts |
-| `results/` | Cleaning and evaluation results |
-| `documentation/` | Final written report, slides, and presentation materials |
-| `requirements.txt` | Python dependencies |
+The models use information from existing purchases, not information available before an order occurs. Marketing recommendations need further testing before use.
 
-The final notebook, results, and presentation materials will be added as the project is completed.
+## Project files
 
-## Environment Setup
+- [Consolidated notebook](MSCS_634_ProjectDeliverable_4_Shawn.ipynb)
+- [Written report source](documentation/Final_Report.md)
+- `notebooks/`: individual analytical notebooks
+- `data/`: dataset acquisition and preparation information
+- `results/`: evaluation tables
+- `figures/`: charts generated when the notebook runs
+- `requirements.txt`: Python dependencies
 
-Python 3.11 is the proposed development environment. From the repository directory in Windows PowerShell, run:
+The presentation and recording are submitted separately.
+
+## Running the project
+
+From the repository root, using Python 3.11 on Windows:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -46,16 +47,14 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m notebook
 ```
 
-Once the consolidated notebook and datasets are available, open the notebook and run its cells in order. Final execution instructions and verified results will be added after validation.
+Open the consolidated notebook and run all cells in order. The notebook downloads the original dataset from UCI if it is not already in the data folder. An internet connection is required for the first download.
 
-## Previous Deliverables
+For a non-interactive execution:
 
-- [Deliverable 1 — Data Collection, Cleaning, and Exploration](https://github.com/S-Miller-1/S-Miller-1-MSCS_634_ProjectDeliverable_1)
-- [Deliverable 2 — Regression Modeling and Performance Evaluation](https://github.com/S-Miller-1/MSCS_634_ProjectDeliverable_2)
-- [Deliverable 3 — Classification, Clustering, and Association Rules](https://github.com/S-Miller-1/MSCS_634_ProjectDeliverable_3)
+```powershell
+.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 MSCS_634_ProjectDeliverable_4_Shawn.ipynb
+```
 
-## Dataset Reference
+## Reference
 
-Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33
-
-The dataset is licensed under CC BY 4.0.
+Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33 (CC BY 4.0).
