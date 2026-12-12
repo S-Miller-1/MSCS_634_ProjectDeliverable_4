@@ -6,6 +6,10 @@ University of the Cumberlands
 
 Advanced Big Data and Data Mining (MSCS-634-B01)
 
+Instructor: Satish Penmatsa
+
+December 11, 2026
+
 ## Executive Summary
 
 Data mining techniques were applied to gain insight into the online retail business, explore in more detail how predictive models can be used in business decision-making, and provide suggestions to potentially improve the online retail business.
@@ -144,7 +148,7 @@ Using more than one performance metric gave a more balanced view of the models�
 
 The best results in terms of RMSE were obtained from the basic Ridge Regression model (£1,397.21), and the highest R² value (0.792) was also obtained from the basic Ridge Regression model.
 
-Random Forest Regression had an RMSE of £2,303.02 and an R² of 0.435, with the lowest MAE of £129.72.
+Random Forest Regression had an RMSE of £2,307.14 and an R² of 0.433, with the lowest MAE of £129.74.
 
 The engineered Ridge Regression model included additional transaction and purchasing features and had an RMSE of £1,541.97 and an R² of 0.747, but did not improve RMSE or R² compared to the basic Ridge Regression model.
 
@@ -152,7 +156,7 @@ Adding more features did not necessarily improve model performance, as shown by 
 
 ### Section 6 — Cross-Validation and Outlier Sensitivity
 
-During cross-validation, Random Forest Regression had the lowest average RMSE (£468.37), but when applied to the actual test data, it performed much worse.
+During cross-validation, Random Forest Regression had the lowest average RMSE (£466.65), but when applied to the actual test data, it performed much worse.
 
 One reason for this may be the effect of outliers (orders with very large invoice values) on the RMSE.
 
@@ -390,7 +394,7 @@ However, before recommendations can be made to implement these findings, it woul
 ## Summary of Key Findings
 Some of the key trends discovered during the EDA include significant variations in sales across countries and months, as well as in the values of individual transactions. It was found that the majority of sales (84.6% of the total) came from transactions in the United Kingdom, and that the month with the highest sales was November 2011. Large transactions also turned out to be a significant contributor to overall revenue.
 
-Regression: basic Ridge Regression gave the lowest test RMSE (£1,397.21) and the highest R² (0.792). Random Forest Regression gave the lowest MAE (£129.72) but was significantly affected by the presence of large invoices.
+Regression: basic Ridge Regression gave the lowest test RMSE (£1,397.21) and the highest R² (0.792). Random Forest Regression gave the lowest MAE (£129.74) but was significantly affected by the presence of large invoices.
 
 Among the classification models, after hyperparameter tuning, the Decision Tree model achieved the best performance, with an accuracy of 89.5%, an F1 score of 0.755, and an ROC AUC of 0.928.
 
